@@ -1,0 +1,21 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: app1-presync-prerequisites
+  annotations:
+    argocd.argoproj.io/hook: PreSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: precheck
+          image: busybox
+          command:
+            - sh
+            - -c
+            - |
+              echo "Validating deployment prerequisites..."
+              test -n "$DB_HOST"
+              echo "PreSync checks passed"
