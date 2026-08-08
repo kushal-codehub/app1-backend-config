@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: app1-helm
+  namespace: argo-cd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/kushal-codehub/app1-backend-config.git
+    targetRevision: HEAD
+    path: app1-helm
+    helm:
+      releaseName: app1-helm
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argo-helm
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+
