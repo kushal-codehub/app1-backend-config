@@ -9,7 +9,7 @@ spec:
   source:
     repoURL: https://github.com/kushal-codehub/app1-backend-config.git
     targetRevision: main
-    path: manifests-be
+    path: product-be-config/manifests-be
 
   destination:
     server: https://kubernetes.default.svc
